@@ -1,0 +1,2 @@
+Linux-6.6.54-2-MANJARO-x86_64-with-glibc2.40 #1 SMP PREEMPT_DYNAMIC Tue Oct  8 03:11:08 UTC 2024
+Python 3.9.20

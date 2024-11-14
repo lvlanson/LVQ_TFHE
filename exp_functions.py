@@ -1,91 +1,25 @@
 import numpy as np
-from typing import List
-from tqdm import tqdm
+from helper_functions import predict
+from sklearn.metrics import accuracy_score
 
 def __manhattan_distance(x, prototypes):
-    return np.expand_dims(np.sum(np.abs(x-prototypes), axis=1),0)
+    return np.sum(np.abs(x-prototypes), axis=1).squeeze()
 
 def __euclidean_distance(x, prototypes):
-    xx = np.sum(x**2)
-    xp = -2 * x @ prototypes.T 
-    pp = np.expand_dims(np.sum(prototypes**2, axis=1),0)
-
-    return xx + xp + pp
+    return np.sum((x-prototypes)**2, axis=1).squeeze()
 
 def __winner(x, prototypes):
     dists = distance(x, prototypes)
-    min_dist = np.min(dists)
-    mask = []
-    for a in dists:
-        mask.append(1 * (a == min_dist))
-       
-    mask = np.array(mask[0]) 
-    return mask
-
-def __decision_function(mask, xlabel, plabels):
-    a = 1 * (xlabel == plabels) * mask
-    b = 1 * (xlabel != plabels) * mask
-    return a - b
-
-def __mask_out(mask, raw_shift):
-    masked = []
-    for m, shift in zip(mask, raw_shift):
-        masked.append(m*shift)
-    return np.array(masked)
-
-def __update_prototypes(prototypes, psi, shift):
-    deltas = []
-    for delta_p, fac in zip(shift, psi):
-        deltas.append(delta_p*fac)
-        
-    deltas = np.array(deltas)
-    return np.array(prototypes+ deltas)
-
-def __training_step(x, prototypes, xlabel, plabels, learning_rate):
-    winning_mask      = __winner(x, prototypes)
-    psi               = __decision_function(winning_mask, xlabel, plabels)
-    raw_shift         = x - prototypes 
-    masked_shift      = __mask_out(winning_mask, raw_shift)
-    scaled_shift      = masked_shift // learning_rate
-    updated_prototypes = __update_prototypes(prototypes, psi, scaled_shift)
-    return updated_prototypes
-
-def lvq_clear(x_train,
-              x_targets, 
-              prototypes, 
-              prototype_labels, 
-              seed, 
-              lr_set: List, 
-              manhattan, 
-              epochs,
-              show_tqdm):
-    global distance
-    if manhattan:
-        distance = __manhattan_distance
-    else:
-        distance = __euclidean_distance
-    np.random.seed(seed)
-    epoch_set = np.arange(len(x_train))
-    
-    for epoch_index in range(epochs):
-        np.random.shuffle(epoch_set)
-        lr = lr_set[epoch_index]
-        for x_index in tqdm(epoch_set, disable=not show_tqdm):
-            evalx       = x_train[x_index]
-            evalxc      = x_targets[x_index]
-            prototypes  = __training_step(evalx, prototypes, evalxc, prototype_labels, lr)
-            
-    return prototypes
-
+    return np.argmin(dists)
 
 def __lvq_vanilla_step(x, prototypes, x_label, prototype_labels, lr):
-    winning_mask      = __winner(x, prototypes)
-    psi               = __decision_function(winning_mask, x_label, prototype_labels)
-    raw_shift         = x - prototypes 
-    masked_shift      = __mask_out(winning_mask, raw_shift)
-    scaled_shift      = masked_shift * lr
-    updated_prototypes = __update_prototypes(prototypes, psi, scaled_shift) 
-    return updated_prototypes
+    w_index = __winner(x, prototypes)
+    psi     = 1
+    if prototype_labels[w_index] != x_label:
+        psi = -1 
+    scaled_shift        = psi*(x-prototypes[w_index]) * lr
+    prototypes[w_index] = prototypes[w_index] + scaled_shift
+    return prototypes
 
 def lvq_vanilla(x_train,
                 x_targets, 
@@ -93,17 +27,23 @@ def lvq_vanilla(x_train,
                 prototype_labels, 
                 seed, 
                 manhattan, 
-                epochs):
+                epochs,
+                x_test,
+                x_test_targ,
+                use_static_lr):
     global distance
+    accuracies_train = []
+    accuracies_test  = []
     if manhattan:
         distance = __manhattan_distance
     else:
         distance = __euclidean_distance
+        
     np.random.seed(seed)
         
     epoch_set = np.arange(len(x_train))
-    lr = 0.3
-    delta = (lr - 0.01)/epochs
+    lr = 0.0075 if use_static_lr else 0.01
+    delta = 0 if use_static_lr else (lr - 0.001)/epochs 
     for _ in range(epochs):
         np.random.shuffle(epoch_set)
         
@@ -111,5 +51,13 @@ def lvq_vanilla(x_train,
             evalx       = x_train[x_index]
             evalxc      = x_targets[x_index]
             prototypes  = __lvq_vanilla_step(evalx, prototypes, evalxc, prototype_labels, lr)
+        predictions_test  = predict(x_test, prototypes)
+        accuracy_test     = accuracy_score(x_test_targ, predictions_test)
+        predictions_train = predict(x_train, prototypes)
+        accuracy_train    = accuracy_score(x_targets, predictions_train)        
         lr = lr - delta
-    return prototypes
+        
+        accuracies_train.append(float(accuracy_train))
+        accuracies_test.append(float(accuracy_test))
+        
+    return prototypes, accuracies_train, accuracies_test

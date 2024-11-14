@@ -3,6 +3,8 @@ from time import time
 import numpy as np
 from concrete import fhe, compiler
 from tqdm import tqdm
+from helper_functions import predict
+from sklearn.metrics import accuracy_score
 
 def lvq_encrypted(x_train_scaled, 
                   prototypes, 
@@ -12,13 +14,16 @@ def lvq_encrypted(x_train_scaled,
                   epochs, 
                   manhattan, 
                   seed,
+                  x_test,
+                  x_test_targ,
                   encrypt=True,
                   gpu=False,
                   show_tqdm=False):
     
     global distance 
     distance = manhattan_distance if manhattan else euclidean_distance
-    
+    accuracies_test  = []
+    accuracies_train = []
     ######################################
     #                                    #
     #           Compilation              #
@@ -35,11 +40,11 @@ def lvq_encrypted(x_train_scaled,
         if gpu:
             print("Compilation...")
             print("GPU available ", compiler.check_gpu_available())
-            circuit = training_step.compile(inputset, composable=True, show_statistics=False, use_gpu=gpu)
+            circuit = training_step.compile(inputset, show_statistics=False, use_gpu=gpu)
             print("GPU activated ", compiler.check_gpu_enabled())
         else:
             print("Compilation...")
-            circuit = training_step.compile(inputset, composable=True, show_statistics=False)
+            circuit = training_step.compile(inputset, show_statistics=False)
         time_circuit = time()
 
         print("Key generation...")
@@ -104,6 +109,21 @@ def lvq_encrypted(x_train_scaled,
                 evalx  = x_enc_train_data[x_index]
                 evalxc = x_enc_train_targ[x_index]
                 evalp  = circuit.run(evalx, evalp, evalxc, evalpl, lr)
+                #evalp  = circuit.decrypt(evalp)
+                #_, evalp, _, _, _  = circuit.encrypt(x_train_scaled[0], evalp, x_targets[0], proto_labels, input_set_lr[0])
+                
+            evalp              = circuit.decrypt(evalp)
+            predictions_test   = predict(x_test, evalp)
+            accuracy_test      = accuracy_score(x_test_targ, predictions_test)
+            predictions_train  = predict(x_train_scaled, evalp) 
+            accuracy_train     = accuracy_score(predictions_train, x_targets)
+            _, evalp, _, _, _  = circuit.encrypt(x_train_scaled[0], evalp, x_targets[0], proto_labels, input_set_lr[0])
+            
+            print(f"For epoch {epoch_index} test {accuracy_test=}")
+            print(f"For epoch {epoch_index} test {accuracy_train=}")
+            accuracies_test.append(float(accuracy_test))
+            accuracies_train.append(float(accuracy_train))
+            
         prototypes_clear = circuit.decrypt(evalp)
                 
     else:
@@ -115,6 +135,15 @@ def lvq_encrypted(x_train_scaled,
                 evalx  = x_enc_train_data[x_index]
                 evalxc = x_enc_train_targ[x_index]
                 evalp  = training_step(evalx, evalp, evalxc, evalpl, lr)    
+                
+            predictions_test = predict(x_test, evalp)
+            accuracy_test    = accuracy_score(x_test_targ, predictions_test)
+            print(f"For epoch {epoch_index} test {accuracy_test=}")
+            predictions_train = predict(x_test, evalp)
+            accuracy_train    = accuracy_score(x_test_targ, predictions_test)
+            print(f"For epoch {epoch_index} test {accuracy_train=}")
+            accuracies_test.append(float(accuracy_test))
+            accuracies_train.append(float(accuracy_train))
     
     end=time()
     elapsed_full = end - start
@@ -128,7 +157,7 @@ def lvq_encrypted(x_train_scaled,
     if not encrypt:
         prototypes_clear = evalp
     
-    return prototypes_clear, times
+    return prototypes_clear, times, accuracies_train, accuracies_test
     
     
 ######################################
@@ -191,4 +220,4 @@ def training_step(x, prototypes, xlabel, plabels, learning_rate):
     masked_shift      = mask_out(winning_mask, raw_shift)
     scaled_shift      = fhe.multivariate(lambda vec, lr: vec // lr)(masked_shift, learning_rate)
     updated_prototypes = update_prototypes(prototypes, psi, scaled_shift)
-    return fhe.refresh(updated_prototypes)
+    return updated_prototypes

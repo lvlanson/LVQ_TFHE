@@ -79,7 +79,8 @@ print(f"""Starting Experiment with Parameters
       epochs             = {epochs}
       manhattan_distance = {manhattan_dist}
       seed               = {seed}
-      lr_start           = {args.lr_start}""")
+      lr_start           = {args.lr_start}
+      static_lr          = {args.static_lr}""")
 
 ######################################
 #                                    #
@@ -116,7 +117,7 @@ x_targets_train    = data_loaded["target"]
 
 ######### Scaling ########
 scaler = MinMaxScaler((-bounds, bounds))
-x_scaled_train = scaler.fit_transform(x_normalized_train).astype(int)
+x_scaled_train = scaler.fit_transform(x_normalized_train)
 
 dataset_normalized = list(zip(x_normalized_train, x_targets_train))
 dataset_scaled = list(zip(x_scaled_train, x_targets_train))
@@ -125,10 +126,10 @@ train_set_normalized, test_set_normalized = train_test_split(dataset_normalized,
 train_set_scaled, test_set_scaled = train_test_split(dataset_scaled, test_size=test_size, random_state=seed)
 
 x_scaled_train, x_targets_train = zip(*train_set_scaled)
+x_scaled_train = np.asarray(x_scaled_train).astype(int)
 x_normalized_train, x_targets_train = zip(*train_set_normalized)
 x_scaled_test, x_targets_test = zip(*test_set_scaled)
 x_normalized_test, x_target_test = zip(*test_set_normalized)
-
 ######## Prototypes #########
 prototypes_scaled = []
 prototypes_normalized = []
@@ -146,7 +147,7 @@ for scaled, normalized in zip(dataset_scaled, dataset_normalized):
         prototype_labels.append(c)
 
 prototypes_normalized = np.array(prototypes_normalized)
-prototypes_scaled = np.array(prototypes_scaled)
+prototypes_scaled = np.array(prototypes_scaled).astype(int)
 
 ######## setting up learning parameters #########
 
@@ -177,29 +178,31 @@ else:
 if do_encrypt:
     memory_start = get_memory()
 
-    prototypes_exp_enc, times = lvq_encrypted(x_train_scaled=x_scaled_train, 
-                                              prototypes=prototypes_scaled, 
-                                              x_targets=x_targets_train, 
-                                              proto_labels=prototype_labels, 
-                                              input_set_lr=input_set_lr, 
-                                              epochs=epochs, 
-                                              manhattan=manhattan_dist,
-                                              seed=seed,
-                                              show_tqdm=show_tqdm,
-                                              gpu=gpu)
+    lvq_encrypted_output = lvq_encrypted(x_train_scaled=x_scaled_train, 
+                                         prototypes=prototypes_scaled, 
+                                         x_targets=x_targets_train, 
+                                         proto_labels=prototype_labels, 
+                                         input_set_lr=input_set_lr, 
+                                         epochs=epochs, 
+                                         manhattan=manhattan_dist,
+                                         x_test=x_scaled_test,
+                                         x_test_targ=x_targets_test,
+                                         seed=seed,
+                                         show_tqdm=show_tqdm,
+                                         gpu=gpu)
     memory_stop = get_memory()
 
     memory = (memory_stop-memory_start)//1024**2
 
     ########### Evaluation ###############
 
-    predictions = predict(x_scaled_test, prototypes_exp_enc)
-    accuracy = accuracy_score(x_targets_test, predictions)
+    prototypes_exp_enc, times, accuracies_train, accuracies_test = lvq_encrypted_output
 
     exp_data = {"dataset": data_name,
                 "seed": seed,
                 "memory": memory,
-                "accuracy": float(accuracy),
+                "accuracy_train": accuracies_train,
+                "accuracy_test": accuracies_test,
                 "use_gpu": gpu,
                 "time_complete": times["elapsed_full"],
                 "time_circuit": times["elapsed_circuit"],
@@ -218,27 +221,30 @@ if not do_encrypt:
 
 memory_start = get_memory()
 
-prototypes_exp_clear, times = lvq_encrypted(x_train_scaled=x_scaled_train, 
-                                            prototypes=prototypes_scaled, 
-                                            x_targets=x_targets_train, 
-                                            proto_labels=prototype_labels, 
-                                            input_set_lr=input_set_lr, 
-                                            epochs=epochs,
-                                            manhattan=manhattan_dist, 
-                                            seed=seed,
-                                            encrypt=False)
+lvq_integer_output = lvq_encrypted(x_train_scaled=x_scaled_train, 
+                                   prototypes=prototypes_scaled, 
+                                   x_targets=x_targets_train, 
+                                   proto_labels=prototype_labels, 
+                                   input_set_lr=input_set_lr, 
+                                   epochs=epochs,
+                                   manhattan=manhattan_dist, 
+                                   x_test=x_scaled_test,
+                                   x_test_targ=x_targets_test,
+                                   seed=seed,
+                                   encrypt=False)
 
 memory_stop = get_memory()
 memory = (memory_stop-memory_start)//1024**2
 
-# Testing
-predictions_clear_int = predict(x_scaled_test, prototypes_exp_clear)
-accuracy_clear_int = accuracy_score(x_target_test, predictions_clear_int)
+########### Evaluation ###############
+
+prototypes_exp_clear, times, accuracies_train, accuracies_test = lvq_integer_output
 
 exp_data = {"dataset": data_name,
             "seed": seed,
             "memory": memory,
-            "accuracy": float(accuracy_clear_int),
+            "accuracy_train": accuracies_train,
+            "accuracy_test": accuracies_test,
             "use_gpu": gpu,
             "time_complete": times["elapsed_full"],
             "time_circuit": -1,
@@ -248,22 +254,28 @@ exp_data = {"dataset": data_name,
             "epochs": epochs,
             "learning_rate": input_set_lr}
 
-pickle_results(prototypes_exp_clear, exp_data, "lvq_integer", path_exp=path_exp)
+path_exp = pickle_results(prototypes_exp_clear, exp_data, "lvq_integer", path_exp=path_exp)
 
 
 ############ Vanilla LVQ ##############
 
 # Training
+
 memory_start = get_memory()
 time_start_vanilla = time()
 
-prototypes_normalized_trained = lvq_vanilla(x_normalized_train, 
-                                            x_targets_train, 
-                                            prototypes_normalized, 
-                                            prototype_labels, 
-                                            seed, 
-                                            manhattan_dist, 
-                                            epochs)
+use_static_lr = True if static_lr > 0 else False
+
+lvq_vanilla_output = lvq_vanilla(x_normalized_train, 
+                                  x_targets_train, 
+                                  prototypes_normalized, 
+                                  prototype_labels, 
+                                  seed, 
+                                  manhattan_dist, 
+                                  epochs,
+                                  x_normalized_test,
+                                  x_targets_test,
+                                  use_static_lr)
 
 time_end_vanilla = time()
 time_clear_elapsed = time_end_vanilla - time_start_vanilla
@@ -271,14 +283,15 @@ time_clear_elapsed = time_end_vanilla - time_start_vanilla
 memory_stop = get_memory()
 memory = (memory_stop - memory_start)//1024**2
 
+prototypes_normalized_trained, accuracies_train, accuracies_test = lvq_vanilla_output
+
 # Testing
-predictions_clear_int = predict(x_normalized_test, prototypes_normalized_trained)
-accuracy_clear_int = accuracy_score(x_targets_test, predictions_clear_int)
 
 exp_data = {"dataset": data_name,
             "seed": seed,
             "memory": memory,
-            "accuracy": float(accuracy_clear_int),
+            "accuracy_train": accuracies_train,
+            "accuracy_test": accuracies_test,
             "use_gpu": gpu,
             "time_complete": time_clear_elapsed,
             "time_circuit": -1,
@@ -287,6 +300,5 @@ exp_data = {"dataset": data_name,
             "distance": distance_used,
             "epochs": epochs,
             "learning_rate": input_set_lr}
-print(accuracy_clear_int)
 pickle_results(prototypes_normalized, exp_data, "lvq_vanilla", path_exp)
 

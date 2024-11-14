@@ -1,0 +1,19 @@
+accuracy: 0.5833333333333334
+bounds:
+- -11
+- 11
+dataset: wine
+distance: Manhattan
+epochs: 5
+learning_rate:
+- 5
+- 6
+- 7
+- 8
+- 9
+memory: 12107
+seed: 74
+time_circuit: 286.48506927490234
+time_complete: 9964.165188074112
+time_keygen: 59.11119318008423
+use_gpu: false

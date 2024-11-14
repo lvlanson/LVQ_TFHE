@@ -1,0 +1,73 @@
+accuracy_test:
+- !!python/object/apply:numpy.core.multiarray.scalar
+  - &id001 !!python/object/apply:numpy.dtype
+    args:
+    - f8
+    - false
+    - true
+    state: !!python/tuple
+    - 3
+    - <
+    - null
+    - null
+    - null
+    - -1
+    - -1
+    - 0
+  - !!binary |
+    x3Ecx3Ec7z8=
+- !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    x3Ecx3Ec7z8=
+- !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    juM4juM47j8=
+- !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    juM4juM47j8=
+- !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    x3Ecx3Ec7z8=
+accuracy_train:
+- !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    x3Ecx3Ec7z8=
+- !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    x3Ecx3Ec7z8=
+- !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    juM4juM47j8=
+- !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    juM4juM47j8=
+- !!python/object/apply:numpy.core.multiarray.scalar
+  - *id001
+  - !!binary |
+    x3Ecx3Ec7z8=
+bounds:
+- -20
+- 20
+dataset: wine
+distance: Manhattan
+epochs: 5
+learning_rate:
+- 15
+- 15
+- 15
+- 15
+- 15
+memory: 1
+seed: 74
+time_circuit: -1
+time_complete: 1.6329541206359863
+time_keygen: -1
+use_gpu: false
