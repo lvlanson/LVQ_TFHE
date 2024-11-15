@@ -1,7 +1,7 @@
 import os 
 import psutil
 from pathlib import Path
-from typing import List, Dict
+from typing import List, Dict, Callable
 import numpy as np
 import sys
 import yaml
@@ -66,7 +66,7 @@ def pickle_results(prototypes: List, exp_data: Dict, exp_type: str, path_exp=Non
     return path_exp
 
 
-def predict(data: List, prototypes: List) -> np.ndarray:
+def predict(data: List, prototypes: List, distance: Callable) -> np.ndarray:
     """
     Given a set of learned prototypes where the classes are positionally encoded, the predictions are made on LVQ 1-nearest neighbor method.
      

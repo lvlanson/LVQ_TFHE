@@ -286,7 +286,6 @@ memory = (memory_stop - memory_start)//1024**2
 prototypes_normalized_trained, accuracies_train, accuracies_test = lvq_vanilla_output
 
 # Testing
-
 exp_data = {"dataset": data_name,
             "seed": seed,
             "memory": memory,

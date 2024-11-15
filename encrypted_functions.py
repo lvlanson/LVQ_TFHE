@@ -113,9 +113,9 @@ def lvq_encrypted(x_train_scaled,
                 #_, evalp, _, _, _  = circuit.encrypt(x_train_scaled[0], evalp, x_targets[0], proto_labels, input_set_lr[0])
                 
             evalp              = circuit.decrypt(evalp)
-            predictions_test   = predict(x_test, evalp)
+            predictions_test   = predict(x_test, evalp, distance)
             accuracy_test      = accuracy_score(x_test_targ, predictions_test)
-            predictions_train  = predict(x_train_scaled, evalp) 
+            predictions_train  = predict(x_train_scaled, evalp, distance) 
             accuracy_train     = accuracy_score(predictions_train, x_targets)
             _, evalp, _, _, _  = circuit.encrypt(x_train_scaled[0], evalp, x_targets[0], proto_labels, input_set_lr[0])
             
@@ -136,12 +136,10 @@ def lvq_encrypted(x_train_scaled,
                 evalxc = x_enc_train_targ[x_index]
                 evalp  = training_step(evalx, evalp, evalxc, evalpl, lr)    
                 
-            predictions_test = predict(x_test, evalp)
+            predictions_test = predict(x_test, evalp, distance)
             accuracy_test    = accuracy_score(x_test_targ, predictions_test)
-            print(f"For epoch {epoch_index} test {accuracy_test=}")
-            predictions_train = predict(x_test, evalp)
+            predictions_train = predict(x_test, evalp, distance)
             accuracy_train    = accuracy_score(x_test_targ, predictions_test)
-            print(f"For epoch {epoch_index} test {accuracy_train=}")
             accuracies_test.append(float(accuracy_test))
             accuracies_train.append(float(accuracy_train))
     
@@ -157,6 +155,8 @@ def lvq_encrypted(x_train_scaled,
     if not encrypt:
         prototypes_clear = evalp
     
+    print("Train:", accuracies_train)
+    print("Test:", accuracies_test)
     return prototypes_clear, times, accuracies_train, accuracies_test
     
     

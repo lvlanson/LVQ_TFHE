@@ -51,13 +51,16 @@ def lvq_vanilla(x_train,
             evalx       = x_train[x_index]
             evalxc      = x_targets[x_index]
             prototypes  = __lvq_vanilla_step(evalx, prototypes, evalxc, prototype_labels, lr)
-        predictions_test  = predict(x_test, prototypes)
+        predictions_test  = predict(x_test, prototypes, distance)
         accuracy_test     = accuracy_score(x_test_targ, predictions_test)
-        predictions_train = predict(x_train, prototypes)
+        predictions_train = predict(x_train, prototypes, distance)
         accuracy_train    = accuracy_score(x_targets, predictions_train)        
         lr = lr - delta
         
         accuracies_train.append(float(accuracy_train))
         accuracies_test.append(float(accuracy_test))
         
+    print("VANILLA LVQ")
+    print("Train:", accuracies_train)
+    print("Test:", accuracies_test)
     return prototypes, accuracies_train, accuracies_test
