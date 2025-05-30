@@ -1,0 +1,3 @@
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+slurmstepd: error: *** JOB 1512 ON triumphator CANCELLED AT 2024-10-31T17:18:56 ***
+slurmstepd: error: *** STEP 1512.0 ON triumphator CANCELLED AT 2024-10-31T17:18:56 ***

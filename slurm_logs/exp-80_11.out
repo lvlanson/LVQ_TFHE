@@ -1,0 +1,14 @@
+Starting Experiment with Parameters
+      --------------------------------------
+      data_name          = wine
+      bounds             = 8
+      epochs             = 5
+      manhattan_distance = False
+      seed               = 174
+      lr_start           = 5
+Traceback (most recent call last):
+  File "/mnt/shared/davies/TFHE/main.py", line 143, in <module>
+    for scaled, normalized in zip(np.random.permutation(dataset_scaled), np.random.permutation(dataset_normalized)):
+  File "numpy/random/mtrand.pyx", line 4720, in numpy.random.mtrand.RandomState.permutation
+ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 2 dimensions. The detected shape was (178, 2) + inhomogeneous part.
+srun: error: triumphator: task 0: Exited with exit code 1

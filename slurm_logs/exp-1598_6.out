@@ -1,0 +1,4 @@
+/mnt/shared/davies/TFHE/encrypted_functions.py:191: RuntimeWarning: divide by zero encountered in floor_divide
+  scaled_shift      = fhe.multivariate(lambda vec, lr: vec // lr)(masked_shift, learning_rate)
+slurmstepd: error: *** STEP 1605.0 ON triumphator CANCELLED AT 2024-11-06T10:05:38 ***
+slurmstepd: error: *** JOB 1605 ON triumphator CANCELLED AT 2024-11-06T10:05:38 ***

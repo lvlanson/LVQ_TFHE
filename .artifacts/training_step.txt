@@ -1,0 +1,9 @@
+@fhe.compiler(compiler_config)
+def training_step(x, prototypes, xlabel, plabels, learning_rate):
+    winning_mask      = winner(x, prototypes)
+    psi               = decision_function(winning_mask, xlabel, plabels)
+    raw_shift         = x - prototypes 
+    masked_shift      = mask_out(winning_mask, raw_shift)
+    scaled_shift      = fhe.multivariate(lambda vec, lr: vec // lr)(masked_shift, learning_rate)
+    updated_prototypes = update_prototypes(prototypes, psi, scaled_shift)
+    return fhe.refresh(updated_prototypes)

@@ -1,0 +1,24 @@
+Starting Experiment with Parameters
+      --------------------------------------
+      data_name          = wine
+      bounds             = 19
+      epochs             = 5
+      manhattan_distance = True
+      seed               = 44
+      lr_start           = 5
+Key generation...
+Encrypting Data...
+Encrypting Learning Rates
+training...
+Computing epoch 0
+Computing epoch 1
+Computing epoch 2
+Computing epoch 3
+Computing epoch 4
+training...
+Computing epoch 0
+Computing epoch 1
+Computing epoch 2
+Computing epoch 3
+Computing epoch 4
+0.7222222222222222

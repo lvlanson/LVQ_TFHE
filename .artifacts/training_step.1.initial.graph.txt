@@ -1,0 +1,182 @@
+  %0 = x                                               # EncryptedTensor<int4, shape=(13,)>
+  %1 = prototypes                                      # EncryptedTensor<int4, shape=(3, 13)>
+  %2 = xlabel                                          # EncryptedScalar<uint2>
+  %3 = plabels                                         # EncryptedTensor<uint2, shape=(3,)>
+  %4 = learning_rate                                   # EncryptedScalar<uint3>
+  %5 = 2                                               # ClearScalar<uint2>
+  %6 = power(%0, %5)                                   # EncryptedTensor<uint1, shape=(13,)>
+  %7 = sum(%6)                                         # EncryptedScalar<uint4>
+  %8 = -2                                              # ClearScalar<int2>
+  %9 = multiply(%8, %0)                                # EncryptedTensor<uint1, shape=(13,)>
+ %10 = transpose(%1)                                   # EncryptedTensor<uint1, shape=(13, 3)>
+ %11 = matmul(%9, %10)                                 # EncryptedTensor<uint4, shape=(3,)>
+ %12 = 2                                               # ClearScalar<uint2>
+ %13 = power(%1, %12)                                  # EncryptedTensor<uint1, shape=(3, 13)>
+ %14 = sum(%13, axis=1)                                # EncryptedTensor<uint4, shape=(3,)>
+ %15 = expand_dims(%14, axis=0)                        # EncryptedTensor<uint1, shape=(1, 3)>
+ %16 = add(%7, %11)                                    # EncryptedTensor<uint2, shape=(3,)>
+ %17 = add(%16, %15)                                   # EncryptedTensor<uint2, shape=(1, 3)>
+ %18 = min(%17)                                        # EncryptedScalar<uint1>
+ %19 = %17[0]                                          # EncryptedTensor<uint2, shape=(3,)>
+ %20 = equal(%19, %18)                                 # EncryptedTensor<uint1, shape=(3,)>
+ %21 = 1                                               # ClearScalar<uint1>
+ %22 = multiply(%21, %20)                              # EncryptedTensor<uint1, shape=(3,)>
+ %23 = %22[0]                                          # EncryptedScalar<uint1>
+ %24 = %22[1]                                          # EncryptedScalar<uint1>
+ %25 = %22[2]                                          # EncryptedScalar<uint1>
+ %26 = array([%23, %24, %25])                          # EncryptedTensor<uint1, shape=(3,)>
+ %27 = equal(%2, %3)                                   # EncryptedTensor<uint1, shape=(3,)>
+ %28 = 1                                               # ClearScalar<uint1>
+ %29 = multiply(%28, %27)                              # EncryptedTensor<uint1, shape=(3,)>
+ %30 = multiply(%29, %26)                              # EncryptedTensor<uint1, shape=(3,)>
+ %31 = not_equal(%2, %3)                               # EncryptedTensor<uint1, shape=(3,)>
+ %32 = 1                                               # ClearScalar<uint1>
+ %33 = multiply(%32, %31)                              # EncryptedTensor<uint1, shape=(3,)>
+ %34 = multiply(%33, %26)                              # EncryptedTensor<uint1, shape=(3,)>
+ %35 = subtract(%30, %34)                              # EncryptedTensor<uint1, shape=(3,)>
+ %36 = subtract(%0, %1)                                # EncryptedTensor<uint1, shape=(3, 13)>
+ %37 = %26[0]                                          # EncryptedScalar<uint1>
+ %38 = %36[0]                                          # EncryptedTensor<uint1, shape=(13,)>
+ %39 = multiply(%37, %38)                              # EncryptedTensor<uint1, shape=(13,)>
+ %40 = %26[1]                                          # EncryptedScalar<uint1>
+ %41 = %36[1]                                          # EncryptedTensor<uint1, shape=(13,)>
+ %42 = multiply(%40, %41)                              # EncryptedTensor<uint1, shape=(13,)>
+ %43 = %26[2]                                          # EncryptedScalar<uint1>
+ %44 = %36[2]                                          # EncryptedTensor<uint1, shape=(13,)>
+ %45 = multiply(%43, %44)                              # EncryptedTensor<uint1, shape=(13,)>
+ %46 = %39[0]                                          # EncryptedScalar<uint1>
+ %47 = %39[1]                                          # EncryptedScalar<uint1>
+ %48 = %39[2]                                          # EncryptedScalar<uint1>
+ %49 = %39[3]                                          # EncryptedScalar<uint1>
+ %50 = %39[4]                                          # EncryptedScalar<uint1>
+ %51 = %39[5]                                          # EncryptedScalar<uint1>
+ %52 = %39[6]                                          # EncryptedScalar<uint1>
+ %53 = %39[7]                                          # EncryptedScalar<uint1>
+ %54 = %39[8]                                          # EncryptedScalar<uint1>
+ %55 = %39[9]                                          # EncryptedScalar<uint1>
+ %56 = %39[10]                                         # EncryptedScalar<uint1>
+ %57 = %39[11]                                         # EncryptedScalar<uint1>
+ %58 = %39[12]                                         # EncryptedScalar<uint1>
+ %59 = %42[0]                                          # EncryptedScalar<uint1>
+ %60 = %42[1]                                          # EncryptedScalar<uint1>
+ %61 = %42[2]                                          # EncryptedScalar<uint1>
+ %62 = %42[3]                                          # EncryptedScalar<uint1>
+ %63 = %42[4]                                          # EncryptedScalar<uint1>
+ %64 = %42[5]                                          # EncryptedScalar<uint1>
+ %65 = %42[6]                                          # EncryptedScalar<uint1>
+ %66 = %42[7]                                          # EncryptedScalar<uint1>
+ %67 = %42[8]                                          # EncryptedScalar<uint1>
+ %68 = %42[9]                                          # EncryptedScalar<uint1>
+ %69 = %42[10]                                         # EncryptedScalar<uint1>
+ %70 = %42[11]                                         # EncryptedScalar<uint1>
+ %71 = %42[12]                                         # EncryptedScalar<uint1>
+ %72 = %45[0]                                          # EncryptedScalar<uint1>
+ %73 = %45[1]                                          # EncryptedScalar<uint1>
+ %74 = %45[2]                                          # EncryptedScalar<uint1>
+ %75 = %45[3]                                          # EncryptedScalar<uint1>
+ %76 = %45[4]                                          # EncryptedScalar<uint1>
+ %77 = %45[5]                                          # EncryptedScalar<uint1>
+ %78 = %45[6]                                          # EncryptedScalar<uint1>
+ %79 = %45[7]                                          # EncryptedScalar<uint1>
+ %80 = %45[8]                                          # EncryptedScalar<uint1>
+ %81 = %45[9]                                          # EncryptedScalar<uint1>
+ %82 = %45[10]                                         # EncryptedScalar<uint1>
+ %83 = %45[11]                                         # EncryptedScalar<uint1>
+ %84 = %45[12]                                         # EncryptedScalar<uint1>
+ %85 = array([[%46, %47 ... %83, %84]])                # EncryptedTensor<uint1, shape=(3, 13)>
+ %86 = <lambda>(%85, %4)                               # EncryptedTensor<uint1, shape=(3, 13)>
+ %87 = %86[0]                                          # EncryptedTensor<uint1, shape=(13,)>
+ %88 = %35[0]                                          # EncryptedScalar<uint1>
+ %89 = multiply(%87, %88)                              # EncryptedTensor<uint1, shape=(13,)>
+ %90 = %86[1]                                          # EncryptedTensor<uint1, shape=(13,)>
+ %91 = %35[1]                                          # EncryptedScalar<uint1>
+ %92 = multiply(%90, %91)                              # EncryptedTensor<uint1, shape=(13,)>
+ %93 = %86[2]                                          # EncryptedTensor<uint1, shape=(13,)>
+ %94 = %35[2]                                          # EncryptedScalar<uint1>
+ %95 = multiply(%93, %94)                              # EncryptedTensor<uint1, shape=(13,)>
+ %96 = %89[0]                                          # EncryptedScalar<uint1>
+ %97 = %89[1]                                          # EncryptedScalar<uint1>
+ %98 = %89[2]                                          # EncryptedScalar<uint1>
+ %99 = %89[3]                                          # EncryptedScalar<uint1>
+%100 = %89[4]                                          # EncryptedScalar<uint1>
+%101 = %89[5]                                          # EncryptedScalar<uint1>
+%102 = %89[6]                                          # EncryptedScalar<uint1>
+%103 = %89[7]                                          # EncryptedScalar<uint1>
+%104 = %89[8]                                          # EncryptedScalar<uint1>
+%105 = %89[9]                                          # EncryptedScalar<uint1>
+%106 = %89[10]                                         # EncryptedScalar<uint1>
+%107 = %89[11]                                         # EncryptedScalar<uint1>
+%108 = %89[12]                                         # EncryptedScalar<uint1>
+%109 = %92[0]                                          # EncryptedScalar<uint1>
+%110 = %92[1]                                          # EncryptedScalar<uint1>
+%111 = %92[2]                                          # EncryptedScalar<uint1>
+%112 = %92[3]                                          # EncryptedScalar<uint1>
+%113 = %92[4]                                          # EncryptedScalar<uint1>
+%114 = %92[5]                                          # EncryptedScalar<uint1>
+%115 = %92[6]                                          # EncryptedScalar<uint1>
+%116 = %92[7]                                          # EncryptedScalar<uint1>
+%117 = %92[8]                                          # EncryptedScalar<uint1>
+%118 = %92[9]                                          # EncryptedScalar<uint1>
+%119 = %92[10]                                         # EncryptedScalar<uint1>
+%120 = %92[11]                                         # EncryptedScalar<uint1>
+%121 = %92[12]                                         # EncryptedScalar<uint1>
+%122 = %95[0]                                          # EncryptedScalar<uint1>
+%123 = %95[1]                                          # EncryptedScalar<uint1>
+%124 = %95[2]                                          # EncryptedScalar<uint1>
+%125 = %95[3]                                          # EncryptedScalar<uint1>
+%126 = %95[4]                                          # EncryptedScalar<uint1>
+%127 = %95[5]                                          # EncryptedScalar<uint1>
+%128 = %95[6]                                          # EncryptedScalar<uint1>
+%129 = %95[7]                                          # EncryptedScalar<uint1>
+%130 = %95[8]                                          # EncryptedScalar<uint1>
+%131 = %95[9]                                          # EncryptedScalar<uint1>
+%132 = %95[10]                                         # EncryptedScalar<uint1>
+%133 = %95[11]                                         # EncryptedScalar<uint1>
+%134 = %95[12]                                         # EncryptedScalar<uint1>
+%135 = array([[%96, %97 ... 33, %134]])                # EncryptedTensor<uint1, shape=(3, 13)>
+%136 = add(%1, %135)                                   # EncryptedTensor<uint2, shape=(3, 13)>
+%137 = %136[0]                                         # EncryptedTensor<uint2, shape=(13,)>
+%138 = %136[1]                                         # EncryptedTensor<uint2, shape=(13,)>
+%139 = %136[2]                                         # EncryptedTensor<uint2, shape=(13,)>
+%140 = %137[0]                                         # EncryptedScalar<uint2>
+%141 = %137[1]                                         # EncryptedScalar<uint2>
+%142 = %137[2]                                         # EncryptedScalar<uint2>
+%143 = %137[3]                                         # EncryptedScalar<uint2>
+%144 = %137[4]                                         # EncryptedScalar<uint2>
+%145 = %137[5]                                         # EncryptedScalar<uint2>
+%146 = %137[6]                                         # EncryptedScalar<uint2>
+%147 = %137[7]                                         # EncryptedScalar<uint2>
+%148 = %137[8]                                         # EncryptedScalar<uint2>
+%149 = %137[9]                                         # EncryptedScalar<uint2>
+%150 = %137[10]                                        # EncryptedScalar<uint2>
+%151 = %137[11]                                        # EncryptedScalar<uint2>
+%152 = %137[12]                                        # EncryptedScalar<uint2>
+%153 = %138[0]                                         # EncryptedScalar<uint2>
+%154 = %138[1]                                         # EncryptedScalar<uint2>
+%155 = %138[2]                                         # EncryptedScalar<uint2>
+%156 = %138[3]                                         # EncryptedScalar<uint2>
+%157 = %138[4]                                         # EncryptedScalar<uint2>
+%158 = %138[5]                                         # EncryptedScalar<uint2>
+%159 = %138[6]                                         # EncryptedScalar<uint2>
+%160 = %138[7]                                         # EncryptedScalar<uint2>
+%161 = %138[8]                                         # EncryptedScalar<uint2>
+%162 = %138[9]                                         # EncryptedScalar<uint2>
+%163 = %138[10]                                        # EncryptedScalar<uint2>
+%164 = %138[11]                                        # EncryptedScalar<uint2>
+%165 = %138[12]                                        # EncryptedScalar<uint2>
+%166 = %139[0]                                         # EncryptedScalar<uint2>
+%167 = %139[1]                                         # EncryptedScalar<uint2>
+%168 = %139[2]                                         # EncryptedScalar<uint2>
+%169 = %139[3]                                         # EncryptedScalar<uint2>
+%170 = %139[4]                                         # EncryptedScalar<uint2>
+%171 = %139[5]                                         # EncryptedScalar<uint2>
+%172 = %139[6]                                         # EncryptedScalar<uint2>
+%173 = %139[7]                                         # EncryptedScalar<uint2>
+%174 = %139[8]                                         # EncryptedScalar<uint2>
+%175 = %139[9]                                         # EncryptedScalar<uint2>
+%176 = %139[10]                                        # EncryptedScalar<uint2>
+%177 = %139[11]                                        # EncryptedScalar<uint2>
+%178 = %139[12]                                        # EncryptedScalar<uint2>
+%179 = array([[%140, %1 ... 77, %178]])                # EncryptedTensor<uint2, shape=(3, 13)>
+%180 = identity(%179, force_noise_refresh=True)        # EncryptedTensor<uint2, shape=(3, 13)>
+return %180

@@ -1,0 +1,19 @@
+accuracy: 0.3611111111111111
+bounds:
+- -8
+- 8
+dataset: wine
+distance: Euclidean
+epochs: 5
+learning_rate:
+- 4
+- 5
+- 6
+- 7
+- 8
+memory: 40304
+seed: 54
+time_circuit: 625.07763838768
+time_complete: 303291.2991845608
+time_keygen: 1945.6644940376282
+use_gpu: false

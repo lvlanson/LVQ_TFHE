@@ -1,0 +1,19 @@
+accuracy: 0.9
+bounds:
+- -39
+- 39
+dataset: iris
+distance: Manhattan
+epochs: 5
+learning_rate:
+- 5
+- 11
+- 17
+- 23
+- 29
+memory: 46088
+seed: 64
+time_circuit: 215.176527261734
+time_complete: 166403.77960801125
+time_keygen: 1022.0623278617859
+use_gpu: false

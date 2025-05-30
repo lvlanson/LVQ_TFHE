@@ -1,0 +1,19 @@
+accuracy: 1.0
+bounds:
+- -11
+- 11
+dataset: iris
+distance: Euclidean
+epochs: 5
+learning_rate:
+- 5
+- 6
+- 7
+- 8
+- 9
+memory: 40270
+seed: 164
+time_circuit: 263.2464907169342
+time_complete: 244414.2203707695
+time_keygen: 1922.741079568863
+use_gpu: false

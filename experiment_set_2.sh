@@ -1,0 +1,33 @@
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH -w triumphator
+#SBATCH -o slurm_logs/exp-%A_%a.out
+#SBATCH -J lvq_encrypted
+#SBATCH --array=0-10
+#SBATCH --mem-per-cpu=65G
+
+module switch python/3.9
+
+source env/bin/activate
+
+#srun python3 main.py --seed=44 --data="iris"  --bounds=4 --epochs=1 --manhattan
+#srun python3 main.py --seed=44 --data="iris"  --bounds=4 --epochs=1 --no-manhattan
+#srun python3 main.py --seed=44 --data="wine"  --bounds=4 --epochs=1 --manhattan
+#srun python3 main.py --seed=44 --data="wine"  --bounds=4 --epochs=1 --no-manhattan
+
+declare -a CMD=('srun python3 main.py --seed=54 --data=iris  --bounds=39 --epochs=5 --manhattan'
+                'srun python3 main.py --seed=54 --data=iris  --bounds=11 --epochs=5 --no-manhattan'
+                'srun python3 main.py --seed=54 --data=wine  --bounds=19 --epochs=5 --manhattan'
+                'srun python3 main.py --seed=54 --data=wine  --bounds=8 --epochs=5 --no-manhattan'
+                'srun python3 main.py --seed=64 --data=iris  --bounds=39 --epochs=5 --manhattan'
+                'srun python3 main.py --seed=64 --data=iris  --bounds=11 --epochs=5 --no-manhattan'
+                'srun python3 main.py --seed=64 --data=wine  --bounds=19 --epochs=5 --manhattan'
+                'srun python3 main.py --seed=64 --data=wine  --bounds=8 --epochs=5 --no-manhattan'
+                'srun python3 main.py --seed=74 --data=iris  --bounds=39 --epochs=5 --manhattan'
+                'srun python3 main.py --seed=74 --data=iris  --bounds=11 --epochs=5 --no-manhattan'
+                'srun python3 main.py --seed=74 --data=wine  --bounds=19 --epochs=5 --manhattan'
+                'srun python3 main.py --seed=74 --data=wine  --bounds=8 --epochs=5 --no-manhattan')
+
+
+${CMD[$SLURM_ARRAY_TASK_ID]}

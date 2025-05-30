@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/mnt/shared/davies/TFHE/env/lib/python3.9/site-packages/concrete/fhe/compilation/module_compiler.py", line 437, in compile
+    output = FheModule(
+  File "/mnt/shared/davies/TFHE/env/lib/python3.9/site-packages/concrete/fhe/compilation/module.py", line 638, in __init__
+    self.execution_runtime.init()
+  File "/mnt/shared/davies/TFHE/env/lib/python3.9/site-packages/concrete/fhe/compilation/utils.py", line 58, in init
+    self._val = self._init()
+  File "/mnt/shared/davies/TFHE/env/lib/python3.9/site-packages/concrete/fhe/compilation/module.py", line 622, in init_execution
+    execution_server = Server.create(
+  File "/mnt/shared/davies/TFHE/env/lib/python3.9/site-packages/concrete/fhe/compilation/server.py", line 243, in create
+    compilation_result = support.compile(mlir, options, compilation_context)
+  File "/mnt/shared/davies/TFHE/env/lib/python3.9/site-packages/concrete/compiler/library_support.py", line 172, in compile
+    self.cpp().compile(
+RuntimeError: Unfeasible noise constraint encountered (see https://docs.zama.ai/concrete/compilation/common_errors#id-8.-unfeasible-noise-constraint): At location encrypted_functions.py:152:0:
+2σ²Br[5] + 1σ²K[5] + 1σ²M[5] < (2²)**-16 (12bits partition:5 count:1, dom=34).
