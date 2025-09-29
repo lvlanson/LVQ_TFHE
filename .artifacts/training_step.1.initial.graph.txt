@@ -1,6 +1,6 @@
   %0 = x                                               # EncryptedTensor<int4, shape=(13,)>
   %1 = prototypes                                      # EncryptedTensor<int4, shape=(3, 13)>
-  %2 = xlabel                                          # EncryptedScalar<uint2>
+  %2 = xlabel                                          # EncryptedScalar<uint1>
   %3 = plabels                                         # EncryptedTensor<uint2, shape=(3,)>
   %4 = learning_rate                                   # EncryptedScalar<uint3>
   %5 = 2                                               # ClearScalar<uint2>

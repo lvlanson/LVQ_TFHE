@@ -1,0 +1,14 @@
+Starting Experiment with Parameters
+      --------------------------------------
+      data_name          = diabetes
+      bounds             = 10
+      epochs             = 1
+      manhattan_distance = True
+      seed               = 164
+      lr_start           = 5
+training...
+Computing epoch 0
+VANILLA LVQ
+Train: []
+Test: []
+0.8859649122807017

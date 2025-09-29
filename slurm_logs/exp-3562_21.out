@@ -1,0 +1,28 @@
+Starting Experiment with Parameters
+      --------------------------------------
+      data_name          = cancer
+      bounds             = 5
+      epochs             = 5
+      manhattan_distance = False
+      seed               = 164
+      lr_start           = 5
+Compilation...
+Key generation...
+Encrypting Data...
+Encrypting Learning Rates
+training...
+Computing epoch 0
+Computing epoch 1
+Computing epoch 2
+Computing epoch 3
+Computing epoch 4
+training...
+Computing epoch 0
+Computing epoch 1
+Computing epoch 2
+Computing epoch 3
+Computing epoch 4
+0.8859649122807017
+pure virtual method called
+terminate called without an active exception
+srun: error: triumphator: task 0: Aborted (core dumped)

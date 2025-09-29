@@ -1,0 +1,19 @@
+accuracy: 0.7719298245614035
+bounds:
+- -19
+- 19
+dataset: cancer
+distance: Manhattan
+epochs: 5
+learning_rate:
+- 5
+- 7
+- 9
+- 11
+- 13
+memory: 42407
+seed: 154
+time_circuit: 7408.835784912109
+time_complete: 728752.4916367531
+time_keygen: 1193.533512353897
+use_gpu: false

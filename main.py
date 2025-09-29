@@ -106,6 +106,8 @@ if data_name == "iris":
     data_loaded = datasets.load_iris()  
 elif data_name == "wine":
     data_loaded = datasets.load_wine()
+elif data_name == "cancer":
+    data_loaded = datasets.load_breast_cancer()
 else:
     raise ValueError(f"Choose different data_name! Chosen was {data_name}")
 
@@ -131,7 +133,6 @@ x_normalized_test, x_target_test = zip(*test_set_normalized)
 ######## Prototypes #########
 prototypes_scaled = []
 prototypes_normalized = []
-
 prototype_labels = []
 
 #np.random.seed(seed)
@@ -150,11 +151,23 @@ for i in np.random.permutation(np.arange(len(dataset_normalized))):
         prototypes_normalized.append(p_norm)
         prototype_labels.append(c)
 
+prototype_data = list(zip(prototypes_scaled, prototypes_normalized, prototype_labels))
+prototype_data.sort(key=lambda x: x[2])
+
+prototypes_scaled = []
+prototypes_normalized = []
+prototype_labels = []
+
+for p in prototype_data:
+    ps, pn, pl = p
+    prototypes_scaled.append(ps)
+    prototypes_normalized.append(pn)
+    prototype_labels.append(pl)
+
 prototypes_normalized = np.array(prototypes_normalized)
 prototypes_scaled = np.array(prototypes_scaled)
 
 ######## setting up learning parameters #########
-
 if static_lr <= 0:
 
     lr_max = bounds
@@ -255,13 +268,11 @@ exp_data = {"dataset": data_name,
 
 pickle_results(prototypes_exp_clear, exp_data, "lvq_integer", path_exp=path_exp)
 
-
 ############ Vanilla LVQ ##############
 
 # Training
 memory_start = get_memory()
 time_start_vanilla = time()
-
 prototypes_normalized_trained = lvq_vanilla(x_normalized_train, 
                                             x_targets_train, 
                                             prototypes_normalized, 

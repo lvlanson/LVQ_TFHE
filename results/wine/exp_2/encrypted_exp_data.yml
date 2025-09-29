@@ -1,4 +1,4 @@
-accuracy: 1.0
+accuracy: 0.9444444444444444
 bounds:
 - -19
 - 19
@@ -11,9 +11,9 @@ learning_rate:
 - 9
 - 11
 - 13
-memory: 32055
-seed: 64
-time_circuit: 595.2666523456573
-time_complete: 287673.59568047523
-time_keygen: 880.8925380706787
+memory: 33361
+seed: 174
+time_circuit: 603.3022212982178
+time_complete: 359695.0223927498
+time_keygen: 909.9913556575775
 use_gpu: false

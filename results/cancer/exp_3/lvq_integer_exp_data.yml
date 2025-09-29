@@ -1,0 +1,19 @@
+accuracy: 0.6666666666666666
+bounds:
+- -5
+- 5
+dataset: cancer
+distance: Euclidean
+epochs: 5
+learning_rate:
+- 1
+- 2
+- 3
+- 4
+- 5
+memory: 0
+seed: 54
+time_circuit: -1
+time_complete: 16.436148405075073
+time_keygen: -1
+use_gpu: false
